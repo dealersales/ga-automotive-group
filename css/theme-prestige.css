@@ -1009,3 +1009,162 @@ header#header .ph-bar .logo img { height: 52px !important; width: auto !importan
 /* Footer repeats the header lockup; left to the compiled `max-height:54px` it
    renders too small for the strapline to read. */
 footer .logo img { height: 46px !important; width: auto !important; max-height: none !important; }
+
+/* ==========================================================================
+   GA footer — full-width band, tight hours, gold section tabs
+   The footer content was inset ~114px against the header's ~44px, so the two
+   bars did not line up; and render_hours_rows() emits a Bootstrap `.row` inside
+   each <li>, which wrapped the times onto a second line and left big gaps.
+   ========================================================================== */
+.ph-footer > .container {
+    max-width: none !important;
+    padding-left: clamp(1rem, 2.6vw, 2.75rem) !important;
+    padding-right: clamp(1rem, 2.6vw, 2.75rem) !important;
+}
+/* The compiled critical.css widens the list past its column, which pushed the
+   times off the right of the viewport. Pin the row to its column and lay the two
+   halves out as a grid so neither can overflow. */
+.ph-footer .ph-hours { width: 100% !important; max-width: 100% !important; }
+.hours-row,
+.ph-hours li {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1rem;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: .3rem 0 !important;
+}
+.hours-row > *,
+.ph-hours li > * { min-width: 0 !important; width: auto !important; }
+.hours-row .day,
+.ph-hours li .day { opacity: .72; }
+.hours-row .time,
+.ph-hours li .time { font-weight: 600; text-align: right; white-space: nowrap; justify-self: end; }
+.ph-footer .ph-hours li { padding: .22rem 0 !important; }
+.ph-footer .ph-hours li .time { font-weight: 600; color: rgba(255, 255, 255, .92); }
+
+/* Section headings sit on a gold tab, white text. */
+.ph-footer .ph-f-title {
+    display: inline-block;
+    background: var(--ph-brass);
+    color: #fff !important;
+    padding: .32rem .75rem;
+    margin-bottom: 1.05rem;
+    letter-spacing: .16em;
+}
+
+/* Open / closed pill in the same gold, with the state dot kept for scanning. */
+.ph-footer .ph-badge-open {
+    background: var(--ph-brass);
+    color: #fff;
+    padding: .4rem .8rem;
+    margin-bottom: .9rem;
+}
+.ph-footer .ph-badge-open .d { background: #fff; }
+.ph-footer .ph-badge-open.is-closed { background: #7c5a10; }
+
+/* ==========================================================================
+   Finance page — steps, calculator, Carki embed
+   ========================================================================== */
+.ph-step {
+    border: 1px solid var(--ph-line);
+    background: #fff;
+    padding: 1.5rem 1.5rem 1.6rem;
+    position: relative;
+    border-top: 3px solid var(--ph-brass);
+}
+.ph-step-n {
+    font-family: var(--ph-serif, Georgia, serif);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--ph-brass);
+    letter-spacing: .02em;
+}
+.ph-step h3 { font-size: 1.1rem; }
+
+.fin-calc {
+    background: var(--ph-ink);
+    color: #efece6;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--ph-ink);
+}
+.fin-calc__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: .3rem .9rem;
+    margin-bottom: 1.15rem;
+}
+.fin-calc__row label { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.fin-calc__row output { font-weight: 600; font-size: 1.05rem; color: var(--ph-brass-lt); }
+.fin-calc__row input[type="range"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--ph-brass);
+    height: 1.4rem;
+}
+.fin-calc__result {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,.16);
+    padding-top: 1.15rem;
+    margin-top: .4rem;
+}
+.fin-calc__monthly span {
+    display: block;
+    font-family: var(--ph-serif, Georgia, serif);
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1;
+    color: var(--ph-brass-lt);
+}
+.fin-calc__monthly small { color: rgba(255,255,255,.6); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.fin-calc__figures { display: grid; gap: .3rem; font-size: .84rem; }
+.fin-calc__figures div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed rgba(255,255,255,.14); padding-bottom: .2rem; }
+.fin-calc__figures dt { font-weight: 400; color: rgba(255,255,255,.7); }
+.fin-calc__figures dd { margin: 0; font-weight: 600; }
+.fin-calc__note { font-size: .74rem; line-height: 1.5; color: rgba(255,255,255,.55); margin-top: 1rem; }
+@media (max-width: 575.98px) {
+    .fin-calc__result { grid-template-columns: 1fr; gap: .8rem; }
+}
+
+.fin-embed { border: 1px solid var(--ph-line); background: #fff; overflow: hidden; }
+.fin-embed iframe { display: block; width: 100%; }
+
+/* ==========================================================================
+   Container width — critical.css hard-codes .container{width:1460px} and
+   {width:1660px} for wide screens, so at a 1440px viewport the page was 1735px
+   wide and everything on the right (the footer opening times, the credits line)
+   sat off-screen behind a horizontal scrollbar.
+   ========================================================================== */
+.container {
+    width: 100% !important;
+    max-width: 1660px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: clamp(1rem, 2.6vw, 2.75rem) !important;
+    padding-right: clamp(1rem, 2.6vw, 2.75rem) !important;
+}
+/* Footer logo reads a touch dim at 46px on ink: same artwork, lifted brightness. */
+.ph-footer .logo img { height: 54px !important; filter: brightness(1.18) contrast(1.06); }
+/* Heading tab and the open/closed pill share a line: keep their boxes aligned. */
+.ph-footer .ph-f-title, .ph-footer .ph-badge-open { vertical-align: middle; }
+.ph-footer .ph-badge-open { margin-bottom: 0; margin-left: .4rem; }
+/* Nav crowding: eight items plus the phone and CTA wrapped onto two lines between
+   1280 and 1500. Tighten the type and the gaps rather than dropping a page. */
+.ph-nav a { white-space: nowrap; }
+header#header .btn { white-space: nowrap; }
+@media (max-width: 1599.98px) {
+    header#header .ph-bar .logo img { height: 46px !important; }
+    .ph-nav { gap: .05rem !important; }
+    .ph-nav a { font-size: .78rem !important; letter-spacing: .07em !important; padding-left: .55rem !important; padding-right: .55rem !important; }
+    header#header .ph-phone { font-size: .8rem !important; }
+}
+@media (max-width: 1299.98px) {
+    .ph-nav a { font-size: .72rem !important; letter-spacing: .04em !important; padding-left: .4rem !important; padding-right: .4rem !important; }
+    header#header .ph-phone { display: none !important; }
+}
