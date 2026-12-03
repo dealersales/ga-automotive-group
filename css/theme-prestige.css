@@ -980,7 +980,7 @@ a.reset-btn,
    plain `.ph-bar .logo img` and (in practice) against an id-qualified rule too. The
    lockup is 5.85:1, so a forced 220px width renders it at 38px tall and the wordmark
    disappears. !important is the reliable override. */
-header#header .ph-bar .logo img { height: 52px !important; width: auto !important; }
+header#header .ph-bar .logo img { height: 48px !important; width: auto !important; }
 /* The compiled stylesheet zeroes container padding (`.container{padding:0!important}`),
    which is fine where the theme's own sections add their own inset, but the CTA band's
    container is full-bleed: with the row's negative gutter the headline and body copy
@@ -1159,7 +1159,7 @@ footer .logo img { height: 46px !important; width: auto !important; max-height: 
 .ph-nav a { white-space: nowrap; }
 header#header .btn { white-space: nowrap; }
 @media (max-width: 1599.98px) {
-    header#header .ph-bar .logo img { height: 46px !important; }
+    header#header .ph-bar .logo img { height: 44px !important; }
     .ph-nav { gap: .05rem !important; }
     .ph-nav a { font-size: .78rem !important; letter-spacing: .07em !important; padding-left: .55rem !important; padding-right: .55rem !important; }
     header#header .ph-phone { font-size: .8rem !important; }
@@ -1167,4 +1167,36 @@ header#header .btn { white-space: nowrap; }
 @media (max-width: 1299.98px) {
     .ph-nav a { font-size: .72rem !important; letter-spacing: .04em !important; padding-left: .4rem !important; padding-right: .4rem !important; }
     header#header .ph-phone { display: none !important; }
+}
+/* --- WhatsApp = WhatsApp green ------------------------------------------- */
+.btn-whatsapp,
+.vehicle .sl-btns .btn-whatsapp,
+#fixed-btns .btn-whatsapp,
+#fixed-mobile-btns .btn-whatsapp {
+    background: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #fff !important;
+}
+.btn-whatsapp:hover,
+.vehicle .sl-btns .btn-whatsapp:hover,
+#fixed-btns .btn-whatsapp:hover {
+    background: #1eb857 !important;
+    border-color: #1eb857 !important;
+}
+
+/* --- Stock-card finance button ------------------------------------------- */
+/* The markup carried .text-white, so a white button printed white-on-white.
+   Ink text, brass rule, and a filled state on hover. */
+.vehicle .sl-btns .btn-finance,
+.vehicle .sl-btns a.btn-finance {
+    background: #fff !important;
+    border: 1px solid var(--ph-brass) !important;
+    color: var(--ph-ink) !important;
+    font-weight: 700;
+}
+.vehicle .sl-btns .btn-finance:hover,
+.vehicle .sl-btns a.btn-finance:hover {
+    background: var(--ph-brass) !important;
+    border-color: var(--ph-brass) !important;
+    color: #fff !important;
 }
