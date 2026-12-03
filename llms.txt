@@ -27,11 +27,11 @@ Based at Unit 1, St John's Road, Meadowfield Industrial Estate, Durham, DH7 8TZ,
 - Phone: 07873 103476
 - Email: gaautomotivegroupltd@outlook.com
 - Opening hours:
-  - Monday: 09:30 - 17:00
-  - Tuesday: 09:30 - 17:00
-  - Wednesday: 09:30 - 17:00
-  - Thursday: 09:30 - 17:00
-  - Friday: 09:30 - 17:00
-  - Saturday: 09:30 - 16:30
-  - Sunday: 10:30 - 15:30
+  - Monday: 09:00 - 17:00
+  - Tuesday: 09:00 - 17:00
+  - Wednesday: 09:00 - 17:00
+  - Thursday: 09:00 - 17:00
+  - Friday: 09:00 - 17:00
+  - Saturday: 09:00 - 16:00
+  - Sunday: 09:00 - 15:00
 - Viewing: by appointment only
