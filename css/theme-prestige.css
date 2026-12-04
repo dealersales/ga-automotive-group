@@ -1200,3 +1200,16 @@ header#header .btn { white-space: nowrap; }
     border-color: var(--ph-brass) !important;
     color: #fff !important;
 }
+
+/* ==========================================================================
+   Reviews page — Google badge in the house gold rather than Bootstrap's red.
+   .text-bg-secondary is #d21a1a (the template's red), which is the wrong
+   brand for a review source sitting under a brass-starred card.
+   ========================================================================== */
+.badge.badge-google {
+    background: var(--ph-brass) !important;
+    border-color: var(--ph-brass) !important;
+    color: #fff !important;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
